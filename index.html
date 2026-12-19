@@ -7,6 +7,7 @@ content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>شب‌های مافیا | Mafia Nights V4</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
 
 <link rel="stylesheet"
 href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
@@ -937,14 +938,40 @@ const SIDE={
 
 const PREFIX='mafia-cinema-v4-';
 
+const STUN_SERVERS=[
+ {urls:'stun:stun.l.google.com:19302'},
+ {urls:'stun:stun1.l.google.com:19302'},
+ {urls:'stun:stun.cloudflare.com:3478'}
+];
+
+/* Metered Open Relay — free 20GB/month.
+   Static TURN credential, relays when direct P2P is blocked. */
+const TURN_SERVERS=[
+ {
+  urls:'turn:global.relay.metered.ca:80',
+  username:'50cb346318c11e500f2bffc6',
+  credential:'flbC/Kr/Y9Kb6Juu'
+ },
+ {
+  urls:'turn:global.relay.metered.ca:80?transport=tcp',
+  username:'50cb346318c11e500f2bffc6',
+  credential:'flbC/Kr/Y9Kb6Juu'
+ },
+ {
+  urls:'turn:global.relay.metered.ca:443',
+  username:'50cb346318c11e500f2bffc6',
+  credential:'flbC/Kr/Y9Kb6Juu'
+ },
+ {
+  urls:'turns:global.relay.metered.ca:443?transport=tcp',
+  username:'50cb346318c11e500f2bffc6',
+  credential:'flbC/Kr/Y9Kb6Juu'
+ }
+];
+
 const PEER_CONFIG={
  debug:0,
- config:{
-  iceServers:[
-   {urls:'stun:stun.l.google.com:19302'},
-   {urls:'stun:stun1.l.google.com:19302'}
-  ]
- }
+ config:{iceServers:[...STUN_SERVERS,...TURN_SERVERS]}
 };
 
 const esc=s=>String(s??'').replace(
